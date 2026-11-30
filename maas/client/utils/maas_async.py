@@ -16,9 +16,25 @@
 
 __all__ = ["asynchronous", "Asynchronous", "is_loop_running"]
 
-from asyncio import get_event_loop
+from asyncio import get_event_loop, new_event_loop, set_event_loop
 from functools import wraps
 from inspect import isawaitable, iscoroutinefunction
+
+
+def _get_or_create_event_loop():
+    """Return the current event-loop, creating one if necessary.
+
+    Python 3.14 removed the implicit creation of an event-loop in the main
+    thread, so `get_event_loop()` raises `RuntimeError` when no loop has been
+    set. Fall back to creating and setting a new loop, matching the previous
+    behaviour on older Python versions.
+    """
+    try:
+        return get_event_loop()
+    except RuntimeError:
+        eventloop = new_event_loop()
+        set_event_loop(eventloop)
+        return eventloop
 
 
 def asynchronous(func):
@@ -36,7 +52,7 @@ def asynchronous(func):
 
     @wraps(func)
     def wrapper(*args, **kwargs):
-        eventloop = get_event_loop()
+        eventloop = _get_or_create_event_loop()
         result = func(*args, **kwargs)
         if not eventloop.is_running():
             while isawaitable(result):
@@ -74,4 +90,4 @@ def is_loop_running():
 
     Then we don't want to block, do we?
     """
-    return get_event_loop().is_running()
+    return _get_or_create_event_loop().is_running()
