@@ -10,14 +10,10 @@ from ....utils.tests.test_profiles import make_profile
 
 
 def capture_parse_error(parser, *args):
-    """Capture the `ArgumentError` arising from parsing the given arguments.
-
-    `argparse` is hard to test (and to introspect, and extend... but it is
-    good at what it does) so we have to use a pseudo-private method here.
-    """
-    namespace = argparse.Namespace()
+    """Capture `argparse.ArgumentError` using the public parsing API."""
+    parser.exit_on_error = False
     try:
-        parser._parse_known_args(list(args), namespace)
+        parser.parse_args(args)
     except argparse.ArgumentError as error:
         return error
     else:

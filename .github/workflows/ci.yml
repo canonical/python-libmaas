@@ -10,48 +10,51 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     steps:
     - name: Repository checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
-        python-version: "3.6"
+        python-version: "3.10"
 
     - name: Install dependencies
       run: |
-        pip install --upgrade pip tox
+        python -m pip install --upgrade pip tox
 
     - name: Lint
       run: |
         tox -e lint
 
   test:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         python-version:
-          - "3.6"
-          - "3.7"
-          - "3.8"
-          - "3.9"
           - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
+          - "3.14"
     steps:
     - name: Repository checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
       run: |
-        pip install --upgrade pip tox codecov
+        python -m pip install --upgrade pip tox
 
     - name: Test
-      run: |
-        tox -e py3
-        codecov
+      run: tox -e py3
+
+    - name: Upload coverage
+      uses: codecov/codecov-action@v7
+      with:
+        fail_ci_if_error: false

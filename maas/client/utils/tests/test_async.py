@@ -22,7 +22,6 @@ from testtools.matchers import Equals, Is, MatchesPredicate
 from .. import maas_async
 from ...testing import TestCase
 
-
 IsAwaitable = MatchesPredicate(isawaitable, "%s is not awaitable")
 
 

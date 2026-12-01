@@ -28,7 +28,6 @@ from .. import bones, utils, viscera
 from ..utils.auth import try_getpass
 from ..utils.profiles import Profile, ProfileStore
 
-
 PROG_DESCRIPTION = """\
 MAAS provides complete automation of your physical servers for amazing data
 center operational efficiency.

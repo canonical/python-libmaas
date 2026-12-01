@@ -368,8 +368,7 @@ class TestDocstringParsing(TestCase):
                 "Title over two lines",
                 "Paragraph over\ntwo lines\n\n" "Another paragraph\nover two lines",
             ),
-            utils.parse_docstring(
-                """
+            utils.parse_docstring("""
                 Title over
                 two lines
 
@@ -378,8 +377,7 @@ class TestDocstringParsing(TestCase):
 
                 Another paragraph
                 over two lines
-                """
-            ),
+                """),
         )
 
     def test_gets_docstring_from_function(self):
@@ -550,4 +548,4 @@ class TestRemoveNone(TestCase):
 
     def test_removes_all_None_values(self):
         data = {"None": None, "another_None": None, "keep": "value"}
-        self.assertEquals({"keep": "value"}, utils.remove_None(data))
+        self.assertEqual({"keep": "value"}, utils.remove_None(data))

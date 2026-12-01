@@ -5,13 +5,12 @@ __all__ = ["api_descriptions", "DescriptionServer", "list_api_descriptions"]
 import http
 import http.server
 import json
+from importlib.resources import files
 from operator import itemgetter
-from pathlib import Path
 import re
 import threading
 
 import fixtures
-from pkg_resources import resource_filename, resource_listdir
 
 
 def list_api_descriptions():
@@ -21,13 +20,13 @@ def list_api_descriptions():
     must match "apiXX.json" where "XX" denotes the major and minor version
     number of the API.
     """
-    for filename in resource_listdir(__name__, "."):
+    for resource in files(__package__).iterdir():
+        filename = resource.name
         match = re.match(r"api(\d)(\d)[.]json", filename)
         if match is not None:
             version = tuple(map(int, match.groups()))
-            path = resource_filename(__name__, filename)
             name = "%d.%d" % version
-            yield name, version, Path(path)
+            yield name, version, resource
 
 
 def load_api_descriptions():

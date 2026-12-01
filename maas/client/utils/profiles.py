@@ -136,17 +136,13 @@ def schema_create(conn):
 
     :param conn: A connection to an SQLite3 database.
     """
-    conn.execute(
-        dedent(
-            """\
+    conn.execute(dedent("""\
     CREATE TABLE IF NOT EXISTS profiles
       (id INTEGER PRIMARY KEY,
        name TEXT NOT NULL UNIQUE,
        data BLOB NOT NULL,
        selected BOOLEAN NOT NULL DEFAULT FALSE)
-    """
-        )
-    )
+    """))
     # Partial indexes are only available in >=3.8.0 and expressions in indexes
     # are only available in >=3.9.0 (https://www.sqlite.org/partialindex.html
     # & https://www.sqlite.org/expridx.html). Don't bother with any kind of
@@ -154,15 +150,11 @@ def schema_create(conn):
     if sqlite3.sqlite_version_info >= (3, 9, 0):
         # This index is for data integrity -- ensuring that only one profile
         # is the default ("selected") profile -- and speed a distant second.
-        conn.execute(
-            dedent(
-                """\
+        conn.execute(dedent("""\
         CREATE UNIQUE INDEX IF NOT EXISTS
           only_one_profile_selected ON profiles
           (selected IS NOT NULL) WHERE selected
-        """
-            )
-        )
+        """))
 
 
 def schema_import(conn, dbpath):

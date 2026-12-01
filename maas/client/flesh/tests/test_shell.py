@@ -54,7 +54,6 @@ class TestShell(TestCase):
         self.assertThat(options.profile_name, Equals(profile_name))
 
         # Other profile names are not permitted.
-        self.patch(subparser, "error").side_effect = Exception
         profile_name = make_name_without_spaces("foo")
         error = capture_parse_error(subparser, "--profile-name", profile_name)
         self.assertThat(

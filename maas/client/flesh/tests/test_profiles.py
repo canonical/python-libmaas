@@ -51,8 +51,7 @@ class TestLogin(TestCase):
         profile = make_profile()
         stdout = self.patch(sys, "stdout", StringIO())
         profiles.cmd_login.print_whats_next(profile)
-        expected = dedent(
-            """\
+        expected = dedent("""\
             Congratulations! You are logged in to the MAAS
             server at {profile.url} with the profile name
             {profile.name}.
@@ -61,7 +60,6 @@ class TestLogin(TestCase):
 
               maas help
 
-            """
-        ).format(profile=profile)
+            """).format(profile=profile)
         observed = stdout.getvalue()
         self.assertDocTestMatches(expected, observed)

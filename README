@@ -37,6 +37,8 @@ It's pretty easy to start hacking on _python-libmaas_:
     $ make develop
     $ make test
 
+The unit tests can also be run directly with `python3 -m tox -e py3`.
+
 Installing [IPython][] is generally a good idea too:
 
     $ bin/pip install -UI IPython

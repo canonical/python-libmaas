@@ -32,7 +32,6 @@ from testtools.matchers import DocTestMatches
 
 from ..utils.maas_async import Asynchronous
 
-
 random_letters = map(random.choice, repeat(string.ascii_letters + string.digits))
 
 random_letters_with_spaces = map(
