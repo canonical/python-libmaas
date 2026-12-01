@@ -29,7 +29,6 @@ from ..errors import MAASException, OperationNotAllowed, PowerError
 from ..utils import remove_None
 from ..utils.diff import calculate_dict_diff
 
-
 FabricParam = typing.Union[str, int, Fabric]
 InterfaceParam = typing.Union[str, int, Interface]
 SubnetParam = typing.Union[str, int, Subnet]

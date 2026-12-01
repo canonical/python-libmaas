@@ -12,7 +12,6 @@ from .. import events
 from ...testing import make_mac_address, make_name_without_spaces, make_range, TestCase
 from ..testing import bind
 
-
 event_ids = count(1)
 
 

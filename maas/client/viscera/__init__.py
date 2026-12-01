@@ -35,7 +35,6 @@ from ..errors import ObjectNotLoaded
 from ..utils import get_all_subclasses, vars_class
 from ..utils.maas_async import Asynchronous
 
-
 undefined = object()
 
 

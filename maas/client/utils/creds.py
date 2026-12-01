@@ -28,7 +28,6 @@ __all__ = ["Credentials"]
 from collections import namedtuple
 import typing
 
-
 CredentialsBase = namedtuple(
     "CredentialsBase", ("consumer_key", "token_key", "token_secret")
 )
